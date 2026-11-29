@@ -17,9 +17,9 @@ defmodule HelloWeb.Router do
   scope "/", HelloWeb do
     pipe_through :browser
 
-    get "/hello", HelloController, :world
-
     get "/", PageController, :home
+    get "/hello", HelloController, :world
+    get "/hello/:lang/:name", HelloController, :hello
   end
 
   # Other scopes may use custom stacks.
