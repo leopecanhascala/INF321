@@ -19,7 +19,7 @@ defmodule HelloWeb.Router do
 
     get "/", PageController, :home
     get "/hello", HelloController, :world
-    get "/hello/:lang/:name", HelloController, :hello
+    get "/saudacao/:lang/:name", HelloController, :saudacao
   end
 
   # Other scopes may use custom stacks.

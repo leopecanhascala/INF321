@@ -5,27 +5,24 @@ defmodule HelloWeb.HelloController do
     render(conn, :world, page_title: "Olá Mundo", page_title_suffix: " - INF321")
   end
 
-  def hello(conn, %{"lang" => "pt", "name" => name}) do
+  def saudacao(conn, %{"lang" => "pt", "name" => name}) do
     mensagem = "Olá, #{String.capitalize(name)}!"
 
     conn
-    |> put_root_layour(html: false)
-    |> render(:hello, mensagem: mensagem, layout: false)
+    |> render(:saudacao, mensagem: mensagem)
   end
 
-  def hello(conn, %{"lang" => "en", "name" => name}) do
+  def saudacao(conn, %{"lang" => "en", "name" => name}) do
     mensagem = "Hello, #{String.capitalize(name)}!"
 
     conn
-    |> put_root_layour(html: false)
-    |> render(:hello, mensagem: mensagem, layout: false)
+    |> render(:saudacao, mensagem: mensagem)
   end
 
-  def hello(conn, %{"lang" => "fr", "name" => name}) do
+  def saudacao(conn, %{"lang" => "fr", "name" => name}) do
     mensagem = "Salut, #{String.capitalize(name)}!"
 
     conn
-    |> put_root_layour(html: false)
-    |> render(:hello, mensagem: mensagem, layout: false)
+    |> render(:saudacao, mensagem: mensagem)
   end
 end
