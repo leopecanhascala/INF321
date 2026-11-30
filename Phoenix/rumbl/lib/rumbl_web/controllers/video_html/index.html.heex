@@ -1,0 +1,36 @@
+<Layouts.app flash={@flash}>
+  <section class="videos-page">
+    <h1 class="page-title">Todos os vídeos</h1>
+
+    <div class="table-wrapper">
+      <table class="videos-table">
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th class="col-title">Título</th>
+            <th class="col-url">URL</th>
+            <th class="col-actions">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= for video <- @videos do %>
+            <tr>
+              <td class="col-id"><%= video.id %></td>
+              <td class="col-title"><%= video.title %></td>
+              <td class="col-url">
+                <a href={video.url} target="_blank" class="video-url">
+                  <%= video.url %>
+                </a>
+              </td>
+              <td class="col-actions">
+                <.link navigate={~p"/videos/#{video.id}"} class="btn-view">
+                  Ver
+                </.link>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layouts.app>
