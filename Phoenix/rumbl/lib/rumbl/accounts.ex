@@ -43,6 +43,16 @@ defmodule Rumbl.Accounts do
     |> Repo.insert()
   end
 
+  def update_user(%User{} = user, attrs) do
+    user
+    |> User.changeset(attrs)
+    |> Repo.update()
+  end
+
+  def delete_user(%User{} = user) do
+    Repo.delete(user)
+  end
+
   def change_registration(%User{} = user, params \\ %{}) do
     User.registration_changeset(user, params)
   end

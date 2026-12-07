@@ -1,2 +1,25 @@
-<h1>Showing User</h1>
-<.user user={@user}/>
+<div class="video-show-page">
+  <h1 class="page-title">Showing User</h1>
+
+  <ul class="video-details">
+    <li class="video-detail-item">
+      <span class="detail-label">Nome</span>
+      <.user user={@user} />
+    </li>
+    <li class="video-detail-item">
+      <span class="detail-label">ID</span>
+      <span><%= @user.id %></span>
+    </li>
+    <li class="video-detail-item">
+      <span class="detail-label">Username</span>
+      <span><%= @user.username %></span>
+    </li>
+  </ul>
+
+  <.link class="btn-back" navigate={~p"/users"}>
+    Voltar para usuários
+  </.link>
+  <.link class="btn-view" navigate={~p"/users/#{@user.id}/edit"}>
+    Editar usuário
+  </.link>
+</div>

@@ -1,0 +1,39 @@
+<div class="videos-page">
+  <h1 class="page-title">Editar usuário</h1>
+
+  <.form
+    :let={f}
+    for={@changeset}
+    action={~p"/users/#{@user}"}
+    method="put"
+    class="video-details"
+  >
+    <div class="video-detail-item">
+      <.input
+        field={f[:name]}
+        type="text"
+        placeholder="Nome"
+        class="input input-bordered w-full"
+      />
+    </div>
+
+    <div class="video-detail-item">
+      <.input
+        field={f[:username]}
+        type="text"
+        placeholder="Username"
+        class="input input-bordered w-full"
+      />
+    </div>
+
+    <div class="video-detail-item">
+      <.button type="submit" class="btn-view">
+        Salvar alterações
+      </.button>
+    </div>
+  </.form>
+
+  <.link class="btn-back" navigate={~p"/users"}>
+    Voltar para usuários
+  </.link>
+</div>

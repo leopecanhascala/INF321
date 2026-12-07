@@ -1,14 +1,42 @@
 <Layouts.app
-    flash={@flash}
-    current_user={@current_user}
+  flash={@flash}
+  current_user={@current_user}
 >
-    <h1>Listing Users</h1>
-    <table>
+  <div class="videos-page">
+    <h1 class="page-title">Listing Users</h1>
+
+    <table class="videos-table">
+      <thead>
+        <tr>
+          <th>Usuário</th>
+          <th class="col-id">ID</th>
+          <th class="col-actions">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
         <%= for user <- @users do %>
-            <tr>
-                <td><.user user={user}/></td>
-                <td><.link navigate={~p"/users/#{user.id}"}>View</.link></td>
-            </tr>
+          <tr>
+            <td><.user user={user} /></td>
+            <td class="col-id"><%= user.id %></td>
+            <td class="col-actions">
+              <.link class="btn-view" navigate={~p"/users/#{user.id}"}>
+                View
+              </.link>
+              <.link class="btn-back" navigate={~p"/users/#{user.id}/edit"}>
+                Edit
+              </.link>
+              <.link
+                class="btn-back"
+                href={~p"/users/#{user.id}"}
+                method="delete"
+                data-confirm="Tem certeza que deseja excluir este usuário?"
+              >
+                Delete
+              </.link>
+            </td>
+          </tr>
         <% end %>
+      </tbody>
     </table>
+  </div>
 </Layouts.app>

@@ -35,6 +35,51 @@ defmodule RumblWeb.UserController do
     end
   end
 
+  # Mostra o formulário
+  def edit(conn, %{"id" => id}) do
+    user = Accounts.get_user!(id)
+    changeset = Accounts.change_user(user)
+
+    render(conn, :edit,
+      user: user,
+      changeset: changeset
+    )
+  end
+
+  # Envia o UPDATE pro banco ou exibe o formulário novamente em caso de erro
+  def update(conn, %{"id" => id, "user" => user_params}) do
+    user = Accounts.get_user!(id)
+
+    case Accounts.update_user(user, user_params) do
+      {:ok, user} ->
+        conn
+        |> put_flash(:info, "#{user.name} atualizado.")
+        |> redirect(to: ~p"/users")
+
+      {:error, changeset} ->
+        render(conn, :edit,
+          user: user,
+          changeset: changeset
+        )
+    end
+  end
+
+  def delete(conn, %{"id" => id}) do
+    user = Accounts.get_user!(id)
+
+    case Accounts.delete_user(user) do
+      {:ok, _user} ->
+        conn
+        |> put_flash(:info, "Usuário excluído!")
+        |> redirect(to: ~p"/users")
+
+      {:error, _changeset} ->
+        conn
+        |> put_flash(:error, "Não foi possível excluir o usuário.")
+        |> redirect(to: ~p"/users")
+    end
+  end
+
   defp authenticate(conn, _opts) do
     if conn.assigns.current_user do
       conn

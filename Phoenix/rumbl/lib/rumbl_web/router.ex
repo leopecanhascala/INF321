@@ -23,7 +23,7 @@ defmodule RumblWeb.Router do
     get "/videos", VideoController, :index
     get "/videos/:id", VideoController, :show
     get "/", PageController, :home
-    resources "/users", UserController, only: [:index, :show, :new, :create]
+    resources "/users", UserController, only: [:index, :show, :new, :create, :edit, :update, :delete]
     resources "/sessions", SessionController, only: [:new, :create, :delete]
   end
 

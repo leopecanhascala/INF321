@@ -1,0 +1,17 @@
+<h1>New User</h1>
+
+<.form :let={f} for={@changeset} action={~p"/users"}>
+    <div>
+        <.input field={f[:name]} type="text" placeholder="Name" />
+    </div>
+    <div>
+        <.input field={f[:username]} type="text" placeholder="Username" />
+    </div>
+    <div>
+        <.input field={f[:password]} type="password" placeholder="Password" />
+    </div>
+    <div>
+        <.button type="submit">Create User</.button>
+    </div>
+</.form>
+

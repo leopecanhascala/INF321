@@ -1,17 +1,47 @@
-<h1>New User</h1>
+<div class="videos-page">
+  <h1 class="page-title">Novo usuário</h1>
 
-<.form :let={f} for={@changeset} action={~p"/users"}>
-    <div>
-        <.input field={f[:name]} type="text" placeholder="Name" />
+  <.form
+    :let={f}
+    for={@changeset}
+    action={~p"/users"}
+    class="video-details"
+  >
+    <div class="video-detail-item">
+      <.input
+        field={f[:name]}
+        type="text"
+        placeholder="Nome"
+        class="input input-bordered w-full"
+      />
     </div>
-    <div>
-        <.input field={f[:username]} type="text" placeholder="Username" />
-    </div>
-    <div>
-        <.input field={f[:password]} type="password" placeholder="Password" />
-    </div>
-    <div>
-        <.button type="submit">Create User</.button>
-    </div>
-</.form>
 
+    <div class="video-detail-item">
+      <.input
+        field={f[:username]}
+        type="text"
+        placeholder="Username"
+        class="input input-bordered w-full"
+      />
+    </div>
+
+    <div class="video-detail-item">
+      <.input
+        field={f[:password]}
+        type="password"
+        placeholder="Password"
+        class="input input-bordered w-full"
+      />
+    </div>
+
+    <div class="video-detail-item">
+      <.button type="submit" class="btn-view">
+        Create User
+      </.button>
+    </div>
+  </.form>
+
+  <.link class="btn-back" navigate={~p"/users"}>
+    Voltar para usuários
+  </.link>
+</div>
