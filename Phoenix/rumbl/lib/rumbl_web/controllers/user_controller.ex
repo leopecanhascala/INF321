@@ -5,6 +5,7 @@ defmodule RumblWeb.UserController do
   alias Rumbl.Accounts.User
 
   plug :authenticate when action in [:index, :show] # filtra ações que precisam de autenticação
+  plug :authorize_user when action in [:edit, :update]
 
   def index(conn, _params) do
     users = Accounts.list_users()
@@ -89,6 +90,16 @@ defmodule RumblWeb.UserController do
       |> put_flash(:error, "You must be logged in...")
       |> redirect(to: ~p"/") # Verified Routes
       |> halt()
+    end
+  end
+
+  defp authorize_user(conn, _opts) do
+    if conn.params["id"] == to_string(conn.assigns.current_user.id) do
+      conn
+    else
+      conn
+      |> put_flash(:error, "You cannot edit other users.")
+      |> redirect(to: ~p"/users")
     end
   end
 

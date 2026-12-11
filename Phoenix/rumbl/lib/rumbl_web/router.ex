@@ -25,6 +25,8 @@ defmodule RumblWeb.Router do
     get "/", PageController, :home
     resources "/users", UserController, only: [:index, :show, :new, :create, :edit, :update, :delete]
     resources "/sessions", SessionController, only: [:new, :create, :delete]
+    get "/users/:id/edit", UserController, :edit
+    put "/users/:id", UserController, :update
   end
 
   # Other scopes may use custom stacks.
